@@ -2,10 +2,13 @@ package com.workflow.workflow_engine.controller;
 
 import com.workflow.workflow_engine.dto.ExecutionRequestDTO;
 import com.workflow.workflow_engine.model.Execution;
+import com.workflow.workflow_engine.model.ExecutionLog;
+import com.workflow.workflow_engine.repository.ExecutionLogRepository;
 import com.workflow.workflow_engine.service.ExecutionService;
 import jakarta.validation.Valid;
 import org.springframework.web.bind.annotation.*;
 
+import java.util.List;
 import java.util.UUID;
 
 /*
@@ -56,5 +59,12 @@ public class ExecutionController {
     public Execution retryExecution(@PathVariable UUID executionId) {
 
         return executionService.retryExecution(executionId);
+    }
+
+    @GetMapping("/executions/{executionId}/logs")
+    public List<ExecutionLog> getExecutionLogs(@PathVariable UUID executionId) {
+
+        return executionService.getExecutionLogs(executionId);
+
     }
 }

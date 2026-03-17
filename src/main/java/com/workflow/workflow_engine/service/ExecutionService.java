@@ -150,4 +150,10 @@ public class ExecutionService {
 
         logRepository.save(log);
     }
+    public List<ExecutionLog> getExecutionLogs(UUID executionId) {
+
+        return logRepository.findByExecutionId(executionId.toString());
+
+    }
+
 }
