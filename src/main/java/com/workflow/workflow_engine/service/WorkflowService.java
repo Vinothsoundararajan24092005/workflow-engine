@@ -3,7 +3,7 @@ import com.workflow.workflow_engine.dto.WorkflowRequestDTO;
 import com.workflow.workflow_engine.model.Workflow;
 import com.workflow.workflow_engine.repository.WorkflowRepository;
 import org.springframework.stereotype.Service;
-
+import com.fasterxml.jackson.databind.ObjectMapper;
 import java.util.List;
 import java.util.Optional;
 import java.util.UUID;
@@ -27,14 +27,14 @@ public class WorkflowService {
      * Create new workflow
      */
     public Workflow createWorkflow(WorkflowRequestDTO request) {
-
         Workflow workflow = new Workflow();
 
         workflow.setName(request.getName());
         workflow.setVersion(request.getVersion());
-        workflow.setIsActive(request.getIsActive());
-        workflow.setInputSchema(request.getInputSchema());
-        workflow.setStartStepId(request.getStartStepId());
+
+        // ✅ ADD THIS
+        workflow.setNodesJson(request.getNodesJson());
+        workflow.setEdgesJson(request.getEdgesJson());
 
         return workflowRepository.save(workflow);
     }

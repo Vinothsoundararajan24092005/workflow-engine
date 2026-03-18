@@ -7,52 +7,39 @@ import jakarta.validation.Valid;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
-import java.util.Optional;
 import java.util.UUID;
 
-/*
- * REST Controller exposing workflow APIs
- */
+@CrossOrigin(origins = "http://localhost:5173")
 @RestController
 @RequestMapping("/workflows")
 public class WorkflowController {
 
     private final WorkflowService workflowService;
 
-    /*
-     * Constructor injection
-     */
     public WorkflowController(WorkflowService workflowService) {
         this.workflowService = workflowService;
     }
 
-    /*
-     * Create workflow
-     */
+    // ✅ Create workflow (now supports nodes + edges)
     @PostMapping
     public Workflow createWorkflow(@Valid @RequestBody WorkflowRequestDTO request) {
         return workflowService.createWorkflow(request);
     }
 
-    /*
-     * Get all workflows
-     */
+    // ✅ Get all workflows
     @GetMapping
     public List<Workflow> getAllWorkflows() {
         return workflowService.getAllWorkflows();
     }
 
-    /*
-     * Get workflow by ID
-     */
+    // ✅ Get workflow by ID
     @GetMapping("/{id}")
-    public Optional<Workflow> getWorkflow(@PathVariable UUID id) {
-        return workflowService.getWorkflowById(id);
+    public Workflow getWorkflow(@PathVariable UUID id) {
+        return workflowService.getWorkflowById(id)
+                .orElseThrow(() -> new RuntimeException("Workflow not found"));
     }
 
-    /*
-     * Update workflow
-     */
+    // ✅ Update workflow (including nodes + edges)
     @PutMapping("/{id}")
     public Workflow updateWorkflow(
             @PathVariable UUID id,
@@ -61,11 +48,14 @@ public class WorkflowController {
         return workflowService.updateWorkflow(id, request);
     }
 
-    /*
-     * Delete workflow
-     */
+    // ✅ Delete workflow
     @DeleteMapping("/{id}")
     public void deleteWorkflow(@PathVariable UUID id) {
         workflowService.deleteWorkflow(id);
+    }
+
+    @PostMapping("/execute")
+    public List<String> executeWorkflow(@RequestBody WorkflowRequestDTO request) {
+        return workflowService.executeWorkflow(request);
     }
 }

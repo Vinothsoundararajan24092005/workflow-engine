@@ -6,35 +6,19 @@ import lombok.Setter;
 import java.time.LocalDateTime;
 import java.util.UUID;
 
-/*
- * BaseEntity is used as a parent class
- * so all tables inherit common fields.
- */
+@MappedSuperclass
 @Getter
 @Setter
-@MappedSuperclass
 public abstract class BaseEntity {
 
-    /*
-     * Primary key for all entities
-     */
     @Id
     @GeneratedValue
+    @org.hibernate.annotations.UuidGenerator
     private UUID id;
 
-    /*
-     * Timestamp when record is created
-     */
     private LocalDateTime createdAt;
-
-    /*
-     * Timestamp when record is updated
-     */
     private LocalDateTime updatedAt;
 
-    /*
-     * Automatically set timestamps
-     */
     @PrePersist
     public void onCreate() {
         createdAt = LocalDateTime.now();

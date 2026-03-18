@@ -41,4 +41,12 @@ public class Workflow extends BaseEntity {
      * The first step ID when workflow starts
      */
     private String startStepId;
+    @Lob
+    @Column(columnDefinition = "TEXT")
+    private String nodesJson;
+
+    @Lob
+    @Column(columnDefinition = "TEXT")
+    private String edgesJson;
+
 }
